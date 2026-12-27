@@ -1,0 +1,158 @@
+[
+  {
+    "model_name": "simple_cnn",
+    "checkpoint_path": "models/simple_cnn_best.pth",
+    "param_count": 23779,
+    "model_size_mb": 0.09,
+    "test_acc": 0.5556,
+    "test_precision": 0.5546,
+    "test_recall": 0.5556,
+    "test_f1": 0.5514,
+    "test_errors": 40,
+    "test_total": 90,
+    "per_class_acc": {
+      "animal": 0.5667,
+      "person": 0.6667,
+      "vehicle": 0.4333
+    },
+    "confusion_matrix": [
+      [
+        17,
+        8,
+        5
+      ],
+      [
+        4,
+        20,
+        6
+      ],
+      [
+        9,
+        8,
+        13
+      ]
+    ],
+    "gpu_latency_mean_ms": 0.34,
+    "gpu_latency_p50_ms": 0.34,
+    "gpu_latency_p95_ms": 0.34,
+    "gpu_fps": 2954.7,
+    "cpu_latency_mean_ms": 8.54
+  },
+  {
+    "model_name": "resnet18",
+    "checkpoint_path": "models/resnet18_best.pth",
+    "param_count": 11178051,
+    "model_size_mb": 42.72,
+    "test_acc": 0.9667,
+    "test_precision": 0.967,
+    "test_recall": 0.9667,
+    "test_f1": 0.9667,
+    "test_errors": 3,
+    "test_total": 90,
+    "per_class_acc": {
+      "animal": 0.9333,
+      "person": 0.9667,
+      "vehicle": 1.0
+    },
+    "confusion_matrix": [
+      [
+        28,
+        2,
+        0
+      ],
+      [
+        1,
+        29,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ],
+    "gpu_latency_mean_ms": 1.88,
+    "gpu_latency_p50_ms": 1.87,
+    "gpu_latency_p95_ms": 1.95,
+    "gpu_fps": 530.9,
+    "cpu_latency_mean_ms": 46.5
+  },
+  {
+    "model_name": "mobilenet_v3_small",
+    "checkpoint_path": "models/mobilenet_v3_small_best.pth",
+    "param_count": 1520931,
+    "model_size_mb": 5.93,
+    "test_acc": 0.9333,
+    "test_precision": 0.9346,
+    "test_recall": 0.9333,
+    "test_f1": 0.9333,
+    "test_errors": 6,
+    "test_total": 90,
+    "per_class_acc": {
+      "animal": 0.9,
+      "person": 0.9333,
+      "vehicle": 0.9667
+    },
+    "confusion_matrix": [
+      [
+        27,
+        2,
+        1
+      ],
+      [
+        0,
+        28,
+        2
+      ],
+      [
+        1,
+        0,
+        29
+      ]
+    ],
+    "gpu_latency_mean_ms": 2.86,
+    "gpu_latency_p50_ms": 2.8,
+    "gpu_latency_p95_ms": 3.23,
+    "gpu_fps": 349.5,
+    "cpu_latency_mean_ms": 4.76
+  },
+  {
+    "model_name": "efficientnet_b0",
+    "checkpoint_path": "models/efficientnet_b0_best.pth",
+    "param_count": 4011391,
+    "model_size_mb": 15.59,
+    "test_acc": 0.9778,
+    "test_precision": 0.9781,
+    "test_recall": 0.9778,
+    "test_f1": 0.9778,
+    "test_errors": 2,
+    "test_total": 90,
+    "per_class_acc": {
+      "animal": 0.9667,
+      "person": 1.0,
+      "vehicle": 0.9667
+    },
+    "confusion_matrix": [
+      [
+        29,
+        1,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        1,
+        0,
+        29
+      ]
+    ],
+    "gpu_latency_mean_ms": 4.53,
+    "gpu_latency_p50_ms": 4.47,
+    "gpu_latency_p95_ms": 4.95,
+    "gpu_fps": 220.7,
+    "cpu_latency_mean_ms": 25.86
+  }
+]

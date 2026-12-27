@@ -22,7 +22,7 @@ def main() -> None:
 
         with mlflow.start_run(run_name=run_name):
             mlflow.set_tags({
-                "stage": "stage_c_val",
+                "split": "val", "run_type": "validation",
                 "dataset_version": data["dataset_version"],
                 "architecture": data["model_name"],
             })
