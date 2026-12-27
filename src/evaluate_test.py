@@ -97,15 +97,15 @@ def plot_confusion_matrices(
         cm = np.array(res["confusion_matrix"])
         im = ax.imshow(cm, cmap="Blues", vmin=0, vmax=max(1, cm.max()))
         ax.set_title(
-            f"{res['model_name']}\nTest Acc: %{res['test_acc'] * 100:.1f} | F1: {res['test_f1']:.3f}",
+            f"{res['model_name']}\nTest Acc: {res['test_acc'] * 100:.1f}% | F1: {res['test_f1']:.3f}",
             fontsize=10,
         )
         ax.set_xticks(range(len(class_names)))
         ax.set_yticks(range(len(class_names)))
         ax.set_xticklabels(class_names)
         ax.set_yticklabels(class_names)
-        ax.set_xlabel("Tahmin")
-        ax.set_ylabel("Gerçek")
+        ax.set_xlabel("Predicted")
+        ax.set_ylabel("Actual")
 
         thresh = cm.max() / 2.0
         for i in range(cm.shape[0]):

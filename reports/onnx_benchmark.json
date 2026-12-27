@@ -1,0 +1,44 @@
+[
+  {
+    "model_name": "resnet18",
+    "onnx_size_mb": 42.63,
+    "pt_correct": 87,
+    "ort_correct": 87,
+    "total": 90,
+    "top1_agree": 90,
+    "max_logit_diff": 1.2636184692382812e-05,
+    "max_prob_diff": 2.5033950805664062e-06,
+    "allclose_ok": true,
+    "pt_cpu_mean_ms": 46.5,
+    "ort_cpu_mean_ms": 9.59,
+    "cpu_speedup_x": 4.85
+  },
+  {
+    "model_name": "mobilenet_v3_small",
+    "onnx_size_mb": 5.81,
+    "pt_correct": 84,
+    "ort_correct": 84,
+    "total": 90,
+    "top1_agree": 90,
+    "max_logit_diff": 2.8073787689208984e-05,
+    "max_prob_diff": 9.47713851928711e-06,
+    "allclose_ok": true,
+    "pt_cpu_mean_ms": 4.76,
+    "ort_cpu_mean_ms": 0.96,
+    "cpu_speedup_x": 4.96
+  },
+  {
+    "model_name": "efficientnet_b0",
+    "onnx_size_mb": 15.29,
+    "pt_correct": 88,
+    "ort_correct": 88,
+    "total": 90,
+    "top1_agree": 90,
+    "max_logit_diff": 2.7179718017578125e-05,
+    "max_prob_diff": 9.953975677490234e-06,
+    "allclose_ok": true,
+    "pt_cpu_mean_ms": 25.86,
+    "ort_cpu_mean_ms": 5.45,
+    "cpu_speedup_x": 4.74
+  }
+]

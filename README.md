@@ -96,20 +96,16 @@ Environment: **NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM)**, `Python 3.14`, 
 
 ## ONNX Export & MLflow Model Registry
 
-The highest-scoring test model (`EfficientNet-B0`, `opset=17`) was verified against **ONNX Runtime 1.32.0** (`CPUExecutionProvider`) on all 90 test images and registered in **MLflow Model Registry**:
+All three transfer-learning models were exported to ONNX (`opset=17`), verified against **ONNX Runtime 1.32.0** (`CPUExecutionProvider`) on all 90 held-out test images (`reports/onnx_benchmark.json`), and benchmarked for `batch=1` CPU latency:
 
-| Metric | Value |
-| :--- | :--- |
-| Registered model & alias | `multi-model-classifier` `v1` -> `@champion` |
-| ONNX file size | `15.29 MB` |
-| PyTorch / ONNX Runtime accuracy | `88/90 (97.8%)` / `88/90 (97.8%)` |
-| Top-1 prediction agreement | `90/90 (100.0%)` |
-| Max absolute logit difference | `2.72e-05` |
-| Max probability difference | `9.95e-06` |
-| `np.allclose(rtol=1e-3, atol=1e-4)` | `True` |
-| CPU inference latency (`batch=1`) | PyTorch `25.86 ms` -> ONNX Runtime **`5.69 ms`** (`~4.5×` speedup) |
+| Model | ONNX Size | PT / ORT Acc | Top-1 Agreement | Max Logit Diff | Max Prob Diff | `allclose` (`1e-3`, `1e-4`) | PyTorch CPU | ORT CPU | Speedup |
+| :--- | ---: | :---: | :---: | ---: | ---: | :---: | ---: | ---: | ---: |
+| `ResNet18` | 42.63 MB | 87/90 / 87/90 | 90/90 (100.0%) | **1.26e-05** | **2.50e-06** | `True` | 46.50 ms | 9.59 ms | 4.85× |
+| `MobileNetV3-Small` | **5.81 MB** | 84/90 / 84/90 | 90/90 (100.0%) | 2.81e-05 | 9.48e-06 | `True` | **4.76 ms** | **0.96 ms** | **4.96×** |
+| `EfficientNet-B0` | 15.29 MB | **88/90 / 88/90** | 90/90 (100.0%) | 2.72e-05 | 9.95e-06 | `True` | 25.86 ms | 5.45 ms | 4.74× |
 
-Additional ONNX artifacts exported locally under `models/` (`opset=17`) for edge TensorRT benchmarking: `resnet18.onnx` (`42.63 MB`) and `mobilenet_v3_small.onnx` (`5.81 MB`).
+* **MLflow Model Registry:** The highest-accuracy test model (`EfficientNet-B0`, `97.8%`) is registered as **`multi-model-classifier` `v1` -> `@champion`** in `sqlite:///mlflow.db` alongside its ONNX artifact *(its initial standalone registration run logged `5.69 ms` ORT CPU latency; the unified session in `reports/onnx_benchmark.json` recorded `5.45 ms`)*.
+* **CPU edge readiness:** ONNX Runtime eliminates PyTorch dispatch overhead and delivers a `4.74×–4.96×` speedup across all three architectures, bringing `MobileNetV3-Small` below **1 ms** per frame on CPU.
 
 ## Setup & Usage
 
@@ -144,6 +140,6 @@ python src/export_and_register.py --model efficientnet_b0 --alias champion
 * [x] `SimpleCNN` baseline and transfer-learning benchmarks (`ResNet18`, `MobileNetV3-Small`, `EfficientNet-B0`)
 * [x] MLflow 3 tracking (SQLite backend) and Model Registry (`@champion` alias)
 * [x] Held-out test evaluation, confusion matrices, and GPU/CPU latency benchmarks
-* [x] ONNX export and PyTorch–ONNX Runtime numerical parity verification (`EfficientNet-B0`)
+* [x] ONNX export and PyTorch–ONNX Runtime numerical parity & CPU latency benchmarks (all 3 models)
 * [ ] TensorRT FP16 engine benchmarking on NVIDIA Jetson Orin Nano
 * [ ] Retraining on a higher-resolution custom camera dataset
