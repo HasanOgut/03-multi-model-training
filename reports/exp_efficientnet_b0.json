@@ -1,0 +1,82 @@
+{
+  "model_name": "efficientnet_b0",
+  "dataset_version": "v1-cifar100-600",
+  "seed": 42,
+  "optimizer": "Adam",
+  "learning_rate": 0.0001,
+  "batch_size": 16,
+  "epochs": 10,
+  "best_epoch": 10,
+  "param_count": 4011391,
+  "model_size_mb": 15.59,
+  "training_duration_sec": 30.27,
+  "best_val_loss": 0.2434,
+  "best_val_acc": 0.9444,
+  "best_val_precision": 0.9497,
+  "best_val_recall": 0.9444,
+  "best_val_f1": 0.9442,
+  "checkpoint_path": "models/efficientnet_b0_best.pth",
+  "plot_path": "reports/efficientnet_b0_curves.png",
+  "history": {
+    "train_loss": [
+      0.9608,
+      0.6399,
+      0.3573,
+      0.2612,
+      0.1685,
+      0.1756,
+      0.1255,
+      0.091,
+      0.0731,
+      0.0708
+    ],
+    "val_loss": [
+      1.0167,
+      0.4952,
+      0.3704,
+      0.316,
+      0.2842,
+      0.2992,
+      0.2933,
+      0.2966,
+      0.2826,
+      0.2434
+    ],
+    "train_acc": [
+      0.6095,
+      0.8381,
+      0.919,
+      0.9143,
+      0.9571,
+      0.9548,
+      0.9571,
+      0.9762,
+      0.9786,
+      0.9857
+    ],
+    "val_acc": [
+      0.3889,
+      0.8667,
+      0.8889,
+      0.9222,
+      0.9111,
+      0.9222,
+      0.9222,
+      0.9333,
+      0.9444,
+      0.9444
+    ],
+    "val_f1": [
+      0.2884,
+      0.8678,
+      0.89,
+      0.9226,
+      0.9115,
+      0.9227,
+      0.9227,
+      0.9344,
+      0.9449,
+      0.9442
+    ]
+  }
+}

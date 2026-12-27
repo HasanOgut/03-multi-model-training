@@ -1,0 +1,82 @@
+{
+  "model_name": "resnet18",
+  "dataset_version": "v1-cifar100-600",
+  "seed": 42,
+  "optimizer": "Adam",
+  "learning_rate": 0.0001,
+  "batch_size": 16,
+  "epochs": 10,
+  "best_epoch": 7,
+  "param_count": 11178051,
+  "model_size_mb": 42.72,
+  "training_duration_sec": 21.51,
+  "best_val_loss": 0.0778,
+  "best_val_acc": 0.9667,
+  "best_val_precision": 0.9681,
+  "best_val_recall": 0.9667,
+  "best_val_f1": 0.9666,
+  "checkpoint_path": "models/resnet18_best.pth",
+  "plot_path": "reports/resnet18_curves.png",
+  "history": {
+    "train_loss": [
+      0.524,
+      0.1682,
+      0.1088,
+      0.0992,
+      0.0572,
+      0.0719,
+      0.1017,
+      0.092,
+      0.0824,
+      0.0797
+    ],
+    "val_loss": [
+      0.2071,
+      0.1374,
+      0.1324,
+      0.1098,
+      0.2268,
+      0.1278,
+      0.0778,
+      0.2278,
+      0.1427,
+      0.1741
+    ],
+    "train_acc": [
+      0.7738,
+      0.95,
+      0.9762,
+      0.9643,
+      0.9857,
+      0.981,
+      0.9667,
+      0.9619,
+      0.9786,
+      0.9643
+    ],
+    "val_acc": [
+      0.9222,
+      0.9556,
+      0.9333,
+      0.9667,
+      0.9333,
+      0.9556,
+      0.9667,
+      0.9222,
+      0.9556,
+      0.9222
+    ],
+    "val_f1": [
+      0.9225,
+      0.9555,
+      0.9336,
+      0.9666,
+      0.9329,
+      0.9549,
+      0.9666,
+      0.9225,
+      0.9553,
+      0.9225
+    ]
+  }
+}

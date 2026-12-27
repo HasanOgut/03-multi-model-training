@@ -1,0 +1,82 @@
+{
+  "model_name": "mobilenet_v3_small",
+  "dataset_version": "v1-cifar100-600",
+  "seed": 42,
+  "optimizer": "Adam",
+  "learning_rate": 0.0001,
+  "batch_size": 16,
+  "epochs": 10,
+  "best_epoch": 10,
+  "param_count": 1520931,
+  "model_size_mb": 5.93,
+  "training_duration_sec": 11.91,
+  "best_val_loss": 0.1603,
+  "best_val_acc": 0.9667,
+  "best_val_precision": 0.9697,
+  "best_val_recall": 0.9667,
+  "best_val_f1": 0.967,
+  "checkpoint_path": "models/mobilenet_v3_small_best.pth",
+  "plot_path": "reports/mobilenet_v3_small_curves.png",
+  "history": {
+    "train_loss": [
+      0.9561,
+      0.5601,
+      0.3602,
+      0.2671,
+      0.1615,
+      0.1414,
+      0.1278,
+      0.1186,
+      0.0857,
+      0.0904
+    ],
+    "val_loss": [
+      0.7075,
+      0.4411,
+      0.3502,
+      0.2823,
+      0.258,
+      0.2432,
+      0.234,
+      0.2573,
+      0.2038,
+      0.1603
+    ],
+    "train_acc": [
+      0.5786,
+      0.8786,
+      0.8952,
+      0.9,
+      0.9524,
+      0.9548,
+      0.9595,
+      0.969,
+      0.9738,
+      0.9738
+    ],
+    "val_acc": [
+      0.8,
+      0.8778,
+      0.8667,
+      0.9111,
+      0.9333,
+      0.9111,
+      0.9111,
+      0.8667,
+      0.9444,
+      0.9667
+    ],
+    "val_f1": [
+      0.8021,
+      0.878,
+      0.8653,
+      0.9128,
+      0.9343,
+      0.9128,
+      0.9124,
+      0.8701,
+      0.9453,
+      0.967
+    ]
+  }
+}
