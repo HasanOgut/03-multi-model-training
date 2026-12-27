@@ -8,3 +8,7 @@ mlruns/
 *.pth
 *.onnx
 .env
+
+mlflow.db
+mlruns/
+mlartifacts/
