@@ -12,3 +12,5 @@ mlruns/
 mlflow.db
 mlruns/
 mlartifacts/
+*.npz
+*.engine
